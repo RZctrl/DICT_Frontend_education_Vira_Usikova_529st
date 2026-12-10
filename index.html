@@ -7,6 +7,10 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Homepage | Department of Information and Communication Technologies</title>
+
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
     <link rel="stylesheet" href="css/main.css">
 </head>
 
@@ -41,10 +45,10 @@
             <img src="images/Search_icon.svg" alt="Пошук">
         </a>
     </div>
-    <div class="lang">
+    <div class="lang" data-active="ua">
         <ul class="lang-wrapper">
-            <li class="ua"><a href="#" class="is-active">UA</a></li>
-            <li class="en"><a href="#">EN</a></li>
+            <li class="ua"><a href="#" class="lang-link is-active" data-lang="ua">UA</a></li>
+            <li class="en"><a href="#" class="lang-link" data-lang="en">EN</a></li>
         </ul>
     </div>
 </header>
@@ -210,26 +214,30 @@
 <section class="news" id="news">
     <h2>Новини</h2>
 
-    <div class="news-container">
+    <div class="news-cards">
         <article class="news-card">
-            <h3>Office ipsum you must be muted. Meat t-shaped finish sexy lost info company donuts spaces knowledge.
-                Pole follow data best done.</h3>
-            <p>Office ipsum you must be muted. Meat t-shaped finish sexy lost info company donuts spaces knowledge.
-                Pole follow data best done.</p>
+            <h3>Office ipsum you must be muted. Meat t-shaped finish sexy lost info company donuts…</h3>
+            <p>Office ipsum you must be muted. Meat t-shaped finish sexy lost info company donuts spaces knowledge. Pole follow data best done.</p>
         </article>
 
         <article class="news-card">
-            <h3>Office ipsum you must be muted. Marginalised closest shoot lounch loss those power high.
-                Post pretend product replied hop best done floor. Able building next prioritize best intersection
-                boardroom boardroom. Based low follow alarming banner crystallize ideal comms point.</h3>
-            <p>Office ipsum you must be muted. Marginalised closest shoot lounch loss those power high.
-                Post pretend product replied hop best done floor. Able building next prioritize best intersection
-                boardroom boardroom. Based low follow alarming banner crystallize ideal comms point.</p>
+            <h3>Office ipsum you must be muted. Marginalised closest shoot lounch loss those power high…</h3>
+            <p>Office ipsum you must be muted. Marginalised closest shoot lounch loss those power high. Post pretend product replied hop best done floor.</p>
         </article>
 
         <article class="news-card">
-            <h3>Office ipsum you must be muted. Meat t-shaped finish sexy lost info compony donuts spaces knowledge.</h3>
+            <h3>Office ipsum you must be muted. Meat t-shaped finish sexy lost info compony donuts…</h3>
             <p>Office ipsum you must be muted. Meat t-shaped finish sexy lost info compony donuts spaces knowledge.</p>
+        </article>
+
+        <article class="news-card">
+            <h3>Office ipsum you must be muted. New card added for slick carousel demo…</h3>
+            <p>Office ipsum you must be muted. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </article>
+
+        <article class="news-card">
+            <h3>Office ipsum you must be muted. Another card to demonstrate the carousel…</h3>
+            <p>Office ipsum you must be muted. Sed do eiusmod tempor incididunt ut labore et dolore.</p>
         </article>
     </div>
 
@@ -357,6 +365,8 @@
         <a href="tel:+380995025775">+38 (099) 502-57-75</a>  Понеділок - Пʼятниця, 9:00 - 17:00
     </p>
 </footer>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
