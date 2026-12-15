@@ -42,7 +42,6 @@ header {
       }
     }
 
-
     .main-menu {
       display: none;
       position: absolute;
@@ -72,96 +71,92 @@ header {
       }
     }
   }
+
   .search {
     width: 24px;
     margin-left: 0;
   }
+
   .lang {
     width: 104px;
+
     .lang-wrapper {
+      position: relative;
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      height: 24px;
+
       &::before {
         content: "";
-        display: block;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
         width: 38px;
         height: 24px;
         border-radius: 100px;
         border: 1px solid $white;
-        order: 2;
+        z-index: 0;
+        pointer-events: none;
       }
-      li {
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background-size: cover;
+        background-position: center;
+        transform: translate(-50%, -50%) translateX(-10px);
+        transition: transform 0.3s ease, background-image 0.3s ease;
+        z-index: 1;
+        pointer-events: none;
+      }
+    }
+
+    &[data-active="ua"] .lang-wrapper::after {
+      transform: translate(-50%, -50%) translateX(-10px);
+      background-image: url("../images/Flag_of_Ukraine.png");
+    }
+
+    &[data-active="en"] .lang-wrapper::after {
+      transform: translate(-50%, -50%) translateX(10px);
+      background-image: url("../images/Flag_of_the_United_Kingdom.png");
+    }
+
+    li {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 24px;
+      color: $grey;
+
+      &.ua { order: 1; }
+      &.en { order: 3; }
+
+      a {
+        text-decoration: none;
+        color: $grey;
+        display: inline-block;
         font-size: 14px;
         font-weight: bold;
         line-height: 24px;
-        color: $grey;
-        position: relative;
-        a {
-          text-decoration: none;
-          color: $grey;
-          display: inline-block;
-          font-size: 14px;
-          font-weight: bold;
-          line-height: 24px;
-          &.is-active {
-            color: $white;
-          }
-        }
-        &.ua {
-          order: 1;
-          a {
-            &::after {
-              content: '';
-              display: none;
-              width: 18px;
-              height: 18px;
-              border-radius: 50%;
-              background: url("../images/Flag_of_Ukraine.png");
-              background-size: 18px 18px;
-              position: absolute;
-              top: 3px;
-              right: -31px;
-            }
-            &.is-active {
-              &::after {
-                display: block;
-              }
-            }
-          }
-        }
-        &.en {
-          order: 3;
-          a {
-            &::before {
-              content: '';
-              display: none;
-              width: 18px;
-              height: 18px;
-              border-radius: 50%;
-              background: url("../images/Flag_of_the_United_Kingdom.png");
-              background-size: 18px 18px;
-              position: absolute;
-              top: 3px;
-              left: -31px;
-            }
-            &.is-active {
-              &::before {
-                display: block;
-              }
-            }
-          }
+
+        &.is-active {
+          color: $white;
         }
       }
     }
-  }}
-
-//також, основний представлений стиль з методичних матеріалів вказано зверху
-//все інше - те, що було зроблено під час виконання минулих практичних робіт
+  }
+}
 
 nav {
   background: rgba(0, 0, 0, 0.3);
